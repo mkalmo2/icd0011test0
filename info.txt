@@ -1,0 +1,12 @@
+Eksami alguses peaksite käivitama käsu
+
+  java -jar monitor.jar <teie bitbuket-i kasutajatunnus>
+
+  (olles kataloogis, kuhu te projekti kloonisite).
+
+See programm esitab teie töö automaatselt. Soovitatav on kontrollida
+(nupp "Show Uploaded Data"), kas see ka nii on.
+
+Töö peab olema esitatud enne kella 14:45 (aega on 1h 45m).
+
+Küsimused laeb monitor alla (faili questions.txt) siis, kui esimene ekraanitõmmis on üles saadetud.
