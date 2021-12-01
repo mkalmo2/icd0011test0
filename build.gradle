@@ -7,7 +7,7 @@ repositories {
     mavenCentral()
 }
 
-sourceCompatibility = 11
+sourceCompatibility = 16
 
 def springVersion = '5.3.13'
 def springSecurityVersion = '5.5.1'
