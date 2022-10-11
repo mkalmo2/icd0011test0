@@ -10,14 +10,14 @@ public class UserServiceBuilder {
         return new MyUserService(dao, adminUserName);
     }
 
-    public static boolean isFromBuilder(UserService dataSource) {
-        return dataSource instanceof MyUserService;
+    public static boolean isFromBuilder(UserService userService) {
+        return userService instanceof MyUserService;
     }
 
     private static class MyUserService implements UserService {
 
-        private UserDao dao;
-        private String adminUserName;
+        private final UserDao dao;
+        private final String adminUserName;
 
         public MyUserService(UserDao dao, String adminUserName) {
             this.dao = dao;
@@ -33,6 +33,6 @@ public class UserServiceBuilder {
         public UserDao getDao() {
             return dao;
         }
-    };
+    }
 
 }
