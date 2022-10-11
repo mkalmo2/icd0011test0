@@ -6,7 +6,7 @@ Eksami alguses peaksite käivitama käsu
 
 See programm esitab teie töö automaatselt.
 
-Arvesse läheb seis, mis on esitatud enne kella ... (aega on 1h 45m).
+Arvesse läheb seis, mis on esitatud enne kella 15:30 (aega on 1h 15m).
 
 Kui olete töö lõpetanud, siis kontrollige, kas töö on esitatud (nupp "Show Uploaded Data")
 ja sulgege monitor.

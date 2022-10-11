@@ -1,48 +1,40 @@
 plugins {
     id 'war'
-    id 'org.gretty' version '3.0.6'
+    id 'org.gretty' version '4.0.3'
 }
 
 repositories {
     mavenCentral()
+    maven { url "https://repo.spring.io/libs-milestone" }
 }
 
-sourceCompatibility = 16
+sourceCompatibility = 17
 
-def springVersion = '5.3.13'
-def springSecurityVersion = '5.5.1'
-def jacksonVersion = '2.13.0'
-def lombokVersion = '1.18.22'
+def springVersion = '6.0.0-M6'
+def jacksonVersion = '2.13.4'
+def lombokVersion = '1.18.24'
 def junitVersion = '4.13.2'
 
 dependencies {
 
+    compileOnly group: 'jakarta.servlet',
+            name: 'jakarta.servlet-api',
+            version: '6.0.0'
+
     implementation group: 'org.springframework',
             name: 'spring-webmvc',
             version: springVersion
-
-    implementation group: 'org.springframework.security',
-            name: 'spring-security-web',
-            version: springSecurityVersion
-
-    implementation group: 'org.springframework.security',
-            name: 'spring-security-config',
-            version: springSecurityVersion
 
     implementation group: 'com.fasterxml.jackson.core',
             name: 'jackson-databind',
             version: jacksonVersion
 
     implementation group: 'org.slf4j',
-            name: 'slf4j-simple', version: '1.7.32'
+            name: 'slf4j-simple', version: '2.0.3'
 
     testImplementation group: 'org.springframework',
             name: 'spring-test',
             version: springVersion
-
-    testImplementation group: 'org.springframework.security',
-            name: 'spring-security-test',
-            version: springSecurityVersion
 
     testImplementation group: 'junit',
             name: 'junit',
@@ -62,7 +54,7 @@ gretty {
 }
 
 task runTest(type: JavaExec) {
-    mainClass = 'runner.Runner'
+    mainClass.set('runner.Runner')
 
     classpath = sourceSets.test.runtimeClasspath
 }

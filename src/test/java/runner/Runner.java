@@ -31,6 +31,8 @@ public class Runner {
 
                 if (annotation != null) {
                     pointHolder.subtract(annotation.value());
+                } else {
+                    pointHolder.subtract(100);
                 }
             }
 
@@ -40,6 +42,7 @@ public class Runner {
 
                 if (annotation != null) {
                     pointHolder.add(annotation.value());
+                    pointHolder.increaseTotal(annotation.value());
                 }
             }
         });
@@ -49,13 +52,13 @@ public class Runner {
         String pattern = "{0} of {1} points";
 
         out.println(MessageFormat.format(pattern,
-                pointHolder.getPoints(), 17));
+                pointHolder.getPoints(), pointHolder.totalPoints));
     }
 
     private Class<?> resolveClass(String tag) {
         Map<String, String> map = new HashMap<>();
-        map.put("ex1", "test.MvcTest");
-        map.put("ex2", "test.SecurityTest");
+        map.put("ex1", "test.ServletTest");
+        map.put("ex2", "test.SpringTest");
 
         if (!map.containsKey(tag)) {
             throw new IllegalStateException("unknown tag: " + tag);
@@ -74,6 +77,7 @@ public class Runner {
 
     private static class PointHolder {
         int points = 0;
+        int totalPoints = 0;
 
         public int getPoints() {
             return Math.max(0, points);
@@ -81,6 +85,10 @@ public class Runner {
 
         void add(int points) {
             this.points += points;
+        }
+
+        void increaseTotal(int points) {
+            this.totalPoints += points;
         }
 
         void subtract(int points) {
