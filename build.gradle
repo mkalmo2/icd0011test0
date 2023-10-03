@@ -1,18 +1,17 @@
 plugins {
     id 'war'
-    id 'org.gretty' version '4.0.3'
+    id 'org.gretty' version '4.1.0'
 }
 
 repositories {
     mavenCentral()
-    maven { url "https://repo.spring.io/libs-milestone" }
 }
 
 sourceCompatibility = 17
 
-def springVersion = '6.0.0-M6'
-def jacksonVersion = '2.13.4'
-def lombokVersion = '1.18.24'
+def springVersion = '6.0.9'
+def jacksonVersion = '2.15.1'
+def lombokVersion = '1.18.26'
 def junitVersion = '4.13.2'
 
 dependencies {
@@ -30,7 +29,7 @@ dependencies {
             version: jacksonVersion
 
     implementation group: 'org.slf4j',
-            name: 'slf4j-simple', version: '2.0.3'
+            name: 'slf4j-simple', version: '2.0.5'
 
     testImplementation group: 'org.springframework',
             name: 'spring-test',
@@ -53,7 +52,7 @@ gretty {
     contextPath = '/'
 }
 
-task runTest(type: JavaExec) {
+tasks.register('runTest', JavaExec) {
     mainClass.set('runner.Runner')
 
     classpath = sourceSets.test.runtimeClasspath
