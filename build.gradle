@@ -7,7 +7,9 @@ repositories {
     mavenCentral()
 }
 
-sourceCompatibility = 17
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+}
 
 def springVersion = '6.0.9'
 def jacksonVersion = '2.15.1'
@@ -20,10 +22,6 @@ dependencies {
             name: 'jakarta.servlet-api',
             version: '6.0.0'
 
-    implementation group: 'org.springframework',
-            name: 'spring-webmvc',
-            version: springVersion
-
     implementation group: 'com.fasterxml.jackson.core',
             name: 'jackson-databind',
             version: jacksonVersion
@@ -34,6 +32,10 @@ dependencies {
     testImplementation group: 'org.springframework',
             name: 'spring-test',
             version: springVersion
+
+    testImplementation group: 'jakarta.servlet',
+            name: 'jakarta.servlet-api',
+            version: '6.0.0'
 
     testImplementation group: 'junit',
             name: 'junit',
