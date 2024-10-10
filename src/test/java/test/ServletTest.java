@@ -1,55 +1,54 @@
 package test;
 
 import org.junit.Test;
-import org.springframework.mock.web.MockHttpServletRequest;
-import org.springframework.mock.web.MockHttpServletResponse;
 import runner.Points;
 import servlet.MyServlet;
+import util.ServletTester;
+import util.ServletTester.Response;
 
-import java.nio.charset.StandardCharsets;
+import java.util.List;
 
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 
+
+
 public class ServletTest {
 
-    MockHttpServletRequest request = new MockHttpServletRequest();
-    MockHttpServletResponse response = new MockHttpServletResponse();
+    ServletTester tester = new ServletTester(List.of(MyServlet.class));
 
     @Test
     @Points(10)
-    public void canHandleInputJson() throws Exception {
+    public void canHandleInputJson() {
 
         String json = """
            {"key1":{"key2":[1,5,7]}}""";
 
-        request.setContent(json.getBytes(StandardCharsets.UTF_8));
+        Response response = tester.makePostRequest("/transform", json);
 
-        new MyServlet().doPost(request, response);
-
-        String actual = response.getContentAsString()
-                .replaceAll("[\n\r]", "");
+        String actual = removeWs(response.content());
 
         assertThat(actual, equalTo("13"));
     }
 
     @Test
     @Points(5)
-    public void canConstructOutputJson() throws Exception {
+    public void canConstructOutputJson() {
 
         String json = """
            {"key1":{"key2":[1,5,7]}}""";
 
-        request.setContent(json.getBytes(StandardCharsets.UTF_8));
-
-        new MyServlet().doPut(request, response);
+        Response response = tester.makePutRequest("/transform", json);
 
         String expected = """
                 {"result":[1,5,7]}""";
 
-        String actual = response.getContentAsString()
-                .replaceAll(" ", "").replaceAll("[\n\r]", "");
+        String actual = removeWs(response.content());
 
         assertThat(actual, equalTo(expected));
+    }
+
+    private String removeWs(String input) {
+        return input.replaceAll("[\n\r ]", "");
     }
 }

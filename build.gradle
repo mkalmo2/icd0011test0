@@ -33,6 +33,10 @@ dependencies {
             name: 'spring-test',
             version: springVersion
 
+    testImplementation group: 'org.springframework',
+            name: 'spring-web',
+            version: springVersion
+
     testImplementation group: 'jakarta.servlet',
             name: 'jakarta.servlet-api',
             version: '6.1.0'
