@@ -108,7 +108,7 @@ public class ServletTester {
     }
 
     private MockHttpServletRequest createRequest(String pathWithParams) {
-        var request = new MockHttpServletRequest();
+        var request = new MockHttpServletRequest(servletContext);
 
         UriComponents uriComponents = UriComponentsBuilder
                 .fromUriString(pathWithParams)
