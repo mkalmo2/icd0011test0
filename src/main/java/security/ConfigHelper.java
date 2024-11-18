@@ -6,6 +6,6 @@ import org.springframework.security.config.annotation.web.configurers.ExceptionH
 public class ConfigHelper {
 
     public static void EntryPointCustomizer(ExceptionHandlingConfigurer<HttpSecurity> conf) {
-        conf.authenticationEntryPoint(new Filter3());
+        // conf.authenticationEntryPoint(...);
     }
 }

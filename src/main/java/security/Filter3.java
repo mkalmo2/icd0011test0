@@ -12,6 +12,5 @@ public class Filter3 implements AuthenticationEntryPoint {
     public void commence(HttpServletRequest request, HttpServletResponse response,
                          AuthenticationException authException) {
 
-        response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
     }
 }
