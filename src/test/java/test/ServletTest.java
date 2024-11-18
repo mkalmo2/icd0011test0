@@ -1,7 +1,9 @@
 package test;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import runner.Points;
+import runner.PointsCounterExtension;
 import servlet.MyServlet;
 import util.ServletTester;
 import util.ServletTester.Response;
@@ -11,8 +13,7 @@ import java.util.List;
 import static org.hamcrest.CoreMatchers.equalTo;
 import static org.hamcrest.MatcherAssert.assertThat;
 
-
-
+@ExtendWith(PointsCounterExtension.class)
 public class ServletTest {
 
     ServletTester tester = new ServletTester(List.of(MyServlet.class));

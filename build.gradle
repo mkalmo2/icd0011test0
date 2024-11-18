@@ -11,10 +11,11 @@ java {
     sourceCompatibility = JavaVersion.VERSION_21
 }
 
-def springVersion = '6.1.13'
+def springVersion = '6.1.14'
 def jacksonVersion = '2.17.0'
 def lombokVersion = '1.18.34'
-def junitVersion = '4.13.2'
+def junitVersion = '5.11.2'
+def springSecurityVersion = '6.3.4'
 
 dependencies {
 
@@ -29,21 +30,45 @@ dependencies {
     implementation group: 'org.slf4j',
             name: 'slf4j-simple', version: '2.0.13'
 
+    implementation group: 'org.springframework',
+            name: 'spring-webmvc',
+            version: springVersion
+
+    implementation group: 'org.springframework.security',
+            name: 'spring-security-web',
+            version: springSecurityVersion
+
+    implementation group: 'org.springframework.security',
+            name: 'spring-security-config',
+            version: springSecurityVersion
+
     testImplementation group: 'org.springframework',
             name: 'spring-test',
             version: springVersion
 
-    testImplementation group: 'org.springframework',
-            name: 'spring-web',
-            version: springVersion
+    testImplementation group: 'org.springframework.security',
+            name: 'spring-security-test',
+            version: springSecurityVersion
 
     testImplementation group: 'jakarta.servlet',
             name: 'jakarta.servlet-api',
             version: '6.1.0'
 
-    testImplementation group: 'junit',
-            name: 'junit',
+    testImplementation group: 'org.junit.platform',
+            name: 'junit-platform-launcher',
+            version: '1.11.3'
+
+    testImplementation group: 'org.junit.jupiter',
+            name: 'junit-jupiter-api',
             version: junitVersion
+
+    testImplementation group: 'org.junit.jupiter',
+            name: 'junit-jupiter-engine',
+            version: junitVersion
+
+    testImplementation group: 'org.hamcrest',
+            name: 'hamcrest',
+            version: '2.2'
 
     compileOnly group: 'org.projectlombok',
             name: 'lombok',
@@ -62,4 +87,8 @@ tasks.register('runTest', JavaExec) {
     mainClass.set('runner.Runner')
 
     classpath = sourceSets.test.runtimeClasspath
+}
+
+test {
+    useJUnitPlatform()
 }

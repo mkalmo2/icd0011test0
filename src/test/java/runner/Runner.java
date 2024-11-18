@@ -1,64 +1,44 @@
 package runner;
 
-import org.junit.runner.Description;
-import org.junit.runner.JUnitCore;
-import org.junit.runner.notification.Failure;
-import org.junit.runner.notification.RunListener;
+import org.junit.platform.engine.discovery.DiscoverySelectors;
+import org.junit.platform.launcher.Launcher;
+import org.junit.platform.launcher.LauncherDiscoveryRequest;
+import org.junit.platform.launcher.core.LauncherDiscoveryRequestBuilder;
+import org.junit.platform.launcher.core.LauncherFactory;
 
+import java.io.OutputStream;
 import java.io.PrintStream;
-import java.text.MessageFormat;
 import java.util.HashMap;
 import java.util.Map;
 
 public class Runner {
 
     public static void main(String[] args) {
-        new Runner().run(args[0]);
+        // new Runner().run(args[0]);
+        new Runner().run("ex2");
     }
 
-    private void run(String tag) {
+    public void run(String tag) {
+        LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
+                .selectors(DiscoverySelectors.selectClass(resolveClass(tag)))
+                .build();
+
+        Launcher launcher = LauncherFactory.create();
 
         PrintStream out = System.out;
 
-        final PointHolder pointHolder = new PointHolder();
+        System.setOut(new PrintStream(OutputStream.nullOutputStream()));
 
-        JUnitCore junit = new JUnitCore();
-        junit.addListener(new RunListener() {
-            @Override
-            public void testFailure(Failure failure) {
-                Points annotation = failure.getDescription()
-                        .getAnnotation(Points.class);
+        launcher.execute(request);
 
-                if (annotation != null) {
-                    pointHolder.subtract(annotation.value());
-                } else {
-                    pointHolder.subtract(100);
-                }
-            }
-
-            @Override
-            public void testFinished(Description description) {
-                Points annotation = description.getAnnotation(Points.class);
-
-                if (annotation != null) {
-                    pointHolder.add(annotation.value());
-                    pointHolder.increaseTotal(annotation.value());
-                }
-            }
-        });
-
-        junit.run(resolveClass(tag));
-
-        String pattern = "{0} of {1} points";
-
-        out.println(MessageFormat.format(pattern,
-                pointHolder.getPoints(), pointHolder.totalPoints));
+        out.printf("%s of %s points%n",
+                PointsCounterExtension.getPoints(), PointsCounterExtension.getTotalPoints());
     }
 
     private Class<?> resolveClass(String tag) {
         Map<String, String> map = new HashMap<>();
         map.put("ex1", "test.ServletTest");
-        map.put("ex2", "test.SpringTest");
+        map.put("ex2", "test.SecurityTest");
 
         if (!map.containsKey(tag)) {
             throw new IllegalStateException("unknown tag: " + tag);
@@ -72,27 +52,6 @@ public class Runner {
             return Class.forName(className);
         } catch (ClassNotFoundException e) {
             throw new RuntimeException(e);
-        }
-    }
-
-    private static class PointHolder {
-        int points = 0;
-        int totalPoints = 0;
-
-        public int getPoints() {
-            return Math.max(0, points);
-        }
-
-        void add(int points) {
-            this.points += points;
-        }
-
-        void increaseTotal(int points) {
-            this.totalPoints += points;
-        }
-
-        void subtract(int points) {
-            this.points -= points;
         }
     }
 }
