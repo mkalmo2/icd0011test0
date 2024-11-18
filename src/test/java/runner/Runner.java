@@ -14,8 +14,7 @@ import java.util.Map;
 public class Runner {
 
     public static void main(String[] args) {
-        // new Runner().run(args[0]);
-        new Runner().run("ex2");
+        new Runner().run(args[0]);
     }
 
     public void run(String tag) {
