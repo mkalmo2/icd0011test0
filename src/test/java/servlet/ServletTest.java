@@ -1,12 +1,10 @@
-package test;
+package servlet;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import runner.Points;
 import runner.PointsCounterExtension;
-import servlet.MyServlet;
 import util.ServletTester;
-import util.ServletTester.Response;
 
 import java.util.List;
 
@@ -19,37 +17,36 @@ public class ServletTest {
     ServletTester tester = new ServletTester(List.of(MyServlet.class));
 
     @Test
-    @Points(10)
-    public void canHandleInputJson() {
+    @Points(9)
+    public void canParseInputJsonAndConstructOutputJson() throws Exception {
 
         String json = """
-           {"key1":{"key2":[1,5,7]}}""";
+           [{"key1":null}, {"key1":null}, {"key1":null}]""";
 
-        Response response = tester.makePostRequest("/transform", json);
+        ServletTester.Response response = tester.makePostRequest("/api/mapper", json);
 
         String actual = removeWs(response.content());
 
-        assertThat(actual, equalTo("13"));
+        assertThat(actual, equalTo("{\"count\":3}"));
     }
 
     @Test
-    @Points(5)
-    public void canConstructOutputJson() {
+    @Points(16)
+    public void canParseComplexInputJson() {
 
         String json = """
-           {"key1":{"key2":[1,5,7]}}""";
+           [{"key1":{"key2":[1,5,7]}}, {"key3":{"key2":[8]}}]""";
 
-        Response response = tester.makePutRequest("/transform", json);
-
-        String expected = """
-                {"result":[1,5,7]}""";
+        ServletTester.Response response = tester.makePutRequest("/api/mapper", json);
 
         String actual = removeWs(response.content());
 
-        assertThat(actual, equalTo(expected));
+        assertThat(actual, equalTo("21"));
     }
 
     private String removeWs(String input) {
         return input.replaceAll("[\n\r ]", "");
     }
+
+
 }

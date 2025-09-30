@@ -74,12 +74,14 @@ public class ServletTester {
             case DELETE -> "doDelete";
         };
 
-        Method doGet = aClass.getDeclaredMethod(methodName,
+        Method method = aClass.getDeclaredMethod(methodName,
                 HttpServletRequest.class, HttpServletResponse.class);
 
         MockHttpServletResponse response = new MockHttpServletResponse();
 
-        doGet.invoke(servlet, request, response);
+        method.setAccessible(true);
+
+        method.invoke(servlet, request, response);
 
         return new Response(response.getStatus(),
                             response.getContentAsString());

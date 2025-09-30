@@ -36,8 +36,7 @@ public class Runner {
 
     private Class<?> resolveClass(String tag) {
         Map<String, String> map = new HashMap<>();
-        map.put("ex1", "test.ServletTest");
-        map.put("ex2", "test.SecurityTest");
+        map.put("ex1", "servlet.ServletTest");
 
         if (!map.containsKey(tag)) {
             throw new IllegalStateException("unknown tag: " + tag);
