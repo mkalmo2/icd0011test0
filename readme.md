@@ -1,6 +1,6 @@
 Töö alguses peaksite käivitama käsu
 
-  java -jar monitor.jar <teie bitbucket-i Workspace ID>
+  java -jar monitor.jar \<teie Github'i kasutajanimi \>
 
   (olles kataloogis, kuhu te projekti kloonisite).
 
