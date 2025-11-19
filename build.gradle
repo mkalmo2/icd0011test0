@@ -15,6 +15,7 @@ def springVersion = '6.2.11'
 def jacksonVersion = '2.20.0'
 def lombokVersion = '1.18.42'
 def junitVersion = '5.11.2'
+def springSecurityVersion = '6.5.6'
 
 dependencies {
 
@@ -33,9 +34,21 @@ dependencies {
             name: 'spring-webmvc',
             version: springVersion
 
+    implementation group: 'org.springframework.security',
+            name: 'spring-security-web',
+            version: springSecurityVersion
+
+    implementation group: 'org.springframework.security',
+            name: 'spring-security-config',
+            version: springSecurityVersion
+
     testImplementation group: 'org.springframework',
             name: 'spring-test',
             version: springVersion
+
+    testImplementation group: 'org.springframework.security',
+            name: 'spring-security-test',
+            version: springSecurityVersion
 
     testImplementation group: 'jakarta.servlet',
             name: 'jakarta.servlet-api',

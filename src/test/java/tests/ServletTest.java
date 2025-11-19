@@ -1,9 +1,10 @@
-package servlet;
+package tests;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import runner.Points;
 import runner.PointsCounterExtension;
+import servlet.MyServlet;
 import util.ServletTester;
 
 import java.util.List;
@@ -18,7 +19,7 @@ public class ServletTest {
 
     @Test
     @Points(9)
-    public void canParseInputJsonAndConstructOutputJson() throws Exception {
+    public void canParseInputJsonAndConstructOutputJson() {
 
         String json = """
            [{"key1":null}, {"key1":null}, {"key1":null}]""";
